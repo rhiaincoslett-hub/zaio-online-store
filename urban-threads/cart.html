@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cart | Urban Threads</title>
+    <link rel="stylesheet" href="/urban-threads/style.css" />
+    <link rel="icon" type="image/png" href="/images/logo.PNG" />
+    <link rel="shortcut icon" type="image/png" href="/images/logo.PNG" />
+  </head>
+  <body>
+    <header class="ut-navbar">
+      <div class="container nav-inner">
+        <a href="index.html" class="logo">
+          <img src="/images/logo.PNG" alt="Urban Threads" style="height: 40px; width: auto;" />
+        </a>
+        <nav class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="shop.html">Shop</a>
+          <a href="cart.html" class="active" id="nav-cart-link">Cart</a>
+          <span class="nav-user" id="nav-user-email"></span>
+          <a href="login.html" id="nav-auth-link" class="btn-outline">Login</a>
+        </nav>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+          <span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="section">
+      <div class="container cart-layout">
+        <div class="cart-main">
+          <h1>Your cart</h1>
+          <p class="cart-subtitle">Review your items before checkout.</p>
+
+          <div id="cart-loading" class="loading-state">Loading your cart...</div>
+          <div id="cart-error" class="error-state"></div>
+          <div id="cart-empty" class="empty-state hidden">
+            Your cart is empty. <a href="shop.html">Start shopping</a>.
+          </div>
+
+          <div id="cart-items" class="cart-items"></div>
+        </div>
+
+        <aside class="cart-summary">
+          <h2>Order summary</h2>
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span id="summary-subtotal">R0.00</span>
+          </div>
+          <div class="summary-row">
+            <span>Estimated shipping</span>
+            <span>R0.00</span>
+          </div>
+          <div class="summary-row total">
+            <span>Total</span>
+            <span id="summary-total">R0.00</span>
+          </div>
+          <button id="checkout-btn" class="btn-primary full-width">
+            Checkout
+          </button>
+          <small class="summary-note">
+            Checkout is demo-only for this project. No real payments are processed.
+          </small>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <p>&copy; <span id="year"></span> Urban Threads. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/cart.js"></script>
+    <script type="module">
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+  </html>
